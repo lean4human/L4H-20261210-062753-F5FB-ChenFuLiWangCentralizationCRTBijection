@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062753-F5FB-ChenFuLiWangCentralizationCRTBijection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the given integral affine row system, let $\\mathcal{L}$ be the set of rational flats of its centralization, namely the subspaces $V=\\bigcap_{i\\in S}\\ker\\ell_i^{\\mathbb{Q}}$ for $S\\subseteq I$. The empty intersection is $\\mathbb{Q}^n$. For each $V\\in\\mathcal{L}$, put $J(V)=\\{i\\in I\\mid \\ell_i^{\\mathbb{Q}}(v)=0\\text{ for every }v\\in V\\}$.\n\nFor $m>1$, put $R_m=\\mathbb{Z}/m\\mathbb{Z}$ and let $C_m$ be the complement of the affine equations modulo $m$,\n$$\nC_m=\\{z\\in R_m^n\\mid \\ell_i^{R_m}(z)\\ne[b_i]_m\\text{ for every }i\\in I\\}.\n$$\nFor each flat $V$, define\n$$\n\\begin{aligned}\nX_p(V)&=\\{x\\in R_p^n\\mid \\ell_i^{R_p}(x)\\ne[b_i]_p\\text{ for every }i\\in J(V)\\},\\\\\nY_q(V)&=\\{y\\in R_q^n\\mid \\text{for every }i\\in I,\\ \\bigl(\\ell_i^{R_q}(y)=0\\iff i\\in J(V)\\bigr)\\}.\n\\end{aligned}\n$$\nHere $X_p(V)$ is the complement of the affine localization in the ambient space modulo $p$. At moduli of good reduction, $Y_q(V)$ is the complement in the reduced flat of the proper homogeneous restrictions modulo $q$.\n\nDoes there exist a positive integer $D$ depending only on the row system such that, for all integers $p,q>1$ with $\\gcd(p,q)=\\gcd(p,D)=\\gcd(q,D)=1$, there is a bijection\n$$\nC_{pq}\\longrightarrow\\bigsqcup_{V\\in\\mathcal{L}}\\bigl(X_p(V)\\times Y_q(V)\\bigr)\n$$\nwhose image $(V,x,y)$ at each $z\\in C_{pq}$ has $x$ equal to the coordinatewise reduction of $z$ modulo $p$?",
+          "title": "Chen–Fu–Li–Wang Chinese remainder bijection for centralization of hyperplane arrangements",
+          "value": "The bijection interprets each term of the centralization convolution as a product of modular complements. It specifies the affine localization coordinate as the original residue modulo $p$."
+        },
+        "zh": {
+          "statement": "给定上述整系数仿射方程组，设 $\\mathcal{L}$ 为其中心化的有理平坦集合，即由 $S\\subseteq I$ 得到的子空间 $V=\\bigcap_{i\\in S}\\ker\\ell_i^{\\mathbb{Q}}$ 所组成的集合。空交集为 $\\mathbb{Q}^n$。对每个 $V\\in\\mathcal{L}$，令 $J(V)=\\{i\\in I\\mid \\text{对每个 }v\\in V,\\ \\ell_i^{\\mathbb{Q}}(v)=0\\}$。\n\n对 $m>1$，令 $R_m=\\mathbb{Z}/m\\mathbb{Z}$，并将避开所有模 $m$ 仿射方程的点集记为\n$$\nC_m=\\{z\\in R_m^n\\mid \\text{对每个 }i\\in I,\\ \\ell_i^{R_m}(z)\\ne[b_i]_m\\}.\n$$\n对每个平坦 $V$，定义\n$$\n\\begin{aligned}\nX_p(V)&=\\{x\\in R_p^n\\mid \\text{对每个 }i\\in J(V),\\ \\ell_i^{R_p}(x)\\ne[b_i]_p\\},\\\\\nY_q(V)&=\\{y\\in R_q^n\\mid \\text{对每个 }i\\in I,\\ \\bigl(\\ell_i^{R_q}(y)=0\\iff i\\in J(V)\\bigr)\\}.\n\\end{aligned}\n$$\n其中 $X_p(V)$ 是模 $p$ 的整个环境空间中仿射局部化的补集。模 $q$ 良约化时，$Y_q(V)$ 是约化平坦内避开所有真齐次限制的点集。\n\n是否存在一个仅依赖于方程组的正整数 $D$，使得对所有满足 $\\gcd(p,q)=\\gcd(p,D)=\\gcd(q,D)=1$ 的整数 $p,q>1$，都存在双射\n$$\nC_{pq}\\longrightarrow\\bigsqcup_{V\\in\\mathcal{L}}\\bigl(X_p(V)\\times Y_q(V)\\bigr),\n$$\n并且对每个 $z\\in C_{pq}$，其像 $(V,x,y)$ 中的 $x$ 等于 $z$ 逐坐标模 $p$ 的约化？",
+          "title": "Chen–Fu–Li–Wang 超平面排列中心化的中国剩余双射",
+          "value": "该双射把中心化卷积的每一项解释为两个约化补集的乘积，并指定仿射局部化一侧的向量为输入点 $z$ 逐坐标模 $p$ 的约化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yanru Chen",
+          "Houshan Fu",
+          "Ang Li",
+          "Suijie Wang"
+        ],
+        "locator": "§4.2, final paragraph after the proof of Theorem 4.6, printed and PDF p. 17, referring to Corollary 1.2 on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Chen, Fu, Li, and Wang posed the residue-ring question in §4.2. Their Corollary 1.2 gives the characteristic-polynomial identity, and Theorem 4.3 gives its finite-field interpretation. The row-system formulation uses a uniform good-reduction integer and specifies preservation of the first CRT residue. The cited TrureTuring declaration proves this full formulation.",
+        "revision": "7a1c446255bf247a399dfa1f4e602989e51133f8",
+        "sha256": "08f369290b4a1e3fe196e5fea03f1e702c1debd586d5df8fdea4c69516586dea"
+      },
+      "state": "preparing",
+      "target_digest": "1ecf69b270e2a17aa7f8d5ea4f514c2f5fad86126284b50a8a279fbfe57601f1"
+    }
+  }
 }
