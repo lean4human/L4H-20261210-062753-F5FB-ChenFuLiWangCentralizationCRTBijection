@@ -24,6 +24,30 @@
           "value": "该双射把中心化卷积的每一项解释为两个约化补集的乘积，并指定仿射局部化一侧的向量为输入点 $z$ 逐坐标模 $p$ 的约化。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty row family and n = 0 are allowed. Zero rows, repeated rows and empty complement fibres have literal membership predicates. The ambient flat comes from the empty intersection.",
+        "correspondence": {
+          "conclusion": "For every allowed pair the original affine complement modulo p * q is equivalent to the disjoint union of affine localization and homogeneous restriction fibre products, preserving the input residue modulo p.",
+          "correspondence": "The Lean common kernel and affine complement use the same row evaluation as the manuscript. The X predicate is an implication and the Y predicate expresses exact row vanishing through two conjuncts. The sigma-type equivalence includes the separate coordinate equation.",
+          "definitions": "Definition 2.4 gives centralization, localization and restriction. The rational flats are common kernels, and integral ranks identify their containing rows with those of the corresponding real flats.",
+          "hypotheses": "The outer domain is a finite integral system in nonnegative dimension. Its positive D precedes the choice of moduli p and q, which exceed one and satisfy all three coprimality conditions.",
+          "reviewer": "site-review-Vzu_E6g3brWshKTcRmhrPQCpANZq9EEeGO4qyKgqnYM",
+          "scope": "The proposition formalizes the archived complement-bijection refinement of the paper’s open question. The polynomial evaluations at sufficiently large moduli are supplied by Proposition 4.4 and Lemma 4.5 under their respective hypotheses. The earlier abstract semilattice question has its own scope.",
+          "source_statement": "In the final paragraph of §4.2 on p. 17, the authors ask for a natural bijection interpreting Corollary 1.2 over the three residue rings. The frozen manuscript states the preregistered integral row-system refinement."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib. Its mathematical correspondence uses the paper’s Definition 2.4, Corollary 1.2 and §4.2 together with issue #34739. The complete solution citation uses the separate fixed TrureTuring declaration.",
+        "domains": "Finite indexed integer equations, rational subspaces of ℚ^n and residue modules over ZMod p, ZMod q and ZMod (p * q). Composite coprime moduli are admitted.",
+        "evidence": {
+          "audit_sha256": "90c1a3439f29754304204fed0765b583d3605e28998abece921732925b13a47c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d403f4b845106eaa1b80e871b8c10a180206e5cedf6fbce7450357087b5bee99"
+        },
+        "nonvacuity": "Every positive integer D has only finitely many prime divisors, so there are distinct admissible primes p and q. The row-system domain includes cases with nonempty modular complements and actual coordinate constraints.",
+        "preparer": "site-publication-7a1c446255bf247a399dfa1f4e602989e51133f8",
+        "reviewer": "site-review-Vzu_E6g3brWshKTcRmhrPQCpANZq9EEeGO4qyKgqnYM",
+        "source_sha256": "08f369290b4a1e3fe196e5fea03f1e702c1debd586d5df8fdea4c69516586dea",
+        "target_digest": "1ecf69b270e2a17aa7f8d5ea4f514c2f5fad86126284b50a8a279fbfe57601f1"
+      },
       "source": {
         "authors": [
           "Yanru Chen",
@@ -37,7 +61,7 @@
         "revision": "7a1c446255bf247a399dfa1f4e602989e51133f8",
         "sha256": "08f369290b4a1e3fe196e5fea03f1e702c1debd586d5df8fdea4c69516586dea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ecf69b270e2a17aa7f8d5ea4f514c2f5fad86126284b50a8a279fbfe57601f1"
     }
   }
