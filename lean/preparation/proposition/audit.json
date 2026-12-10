@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty I, duplicate rows, zero rows and n = 0 all have a direct interpretation as finite systems of equations.",
+      "clause": "integral-row-system",
+      "conclusion": "Every such fixed system receives the entire quantified complement equivalence in the body of the proposition.",
+      "definitions": "The function type ι → Fin n → ℤ gives a length-n row for each i, and ι → ℤ gives its single offset.",
+      "dependencies": "The row-system data and Finite instance use Mathlib types. The archived preregistration #34739 fixes this range.",
+      "hypotheses": "Finite ι encodes precisely finiteness of I. The natural number n allows zero and imposes no positive-dimension hypothesis.",
+      "nonvacuity": "The outer domain includes the ordinary arrangement with one equation in one dimension, as well as the empty system.",
+      "quantifiers": "The outer universal binders choose the finite index type, ambient dimension, integral row coefficients and integral offsets before choosing D.",
+      "scope_and_credit": "The paper discusses real integral arrangements in §4.2. The archive explicitly extends their equation presentation to finite integral row systems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the finite sum is zero. Negative coefficients and offsets use the usual integer casts.",
+      "clause": "row-evaluation-and-residues",
+      "conclusion": "The Lean row evaluation and offset casts encode the displayed linear sum and the residue [b_i]_m.",
+      "definitions": "The finite sum casts each integer coefficient into R before multiplication, and the modular predicates cast b i into ZMod m.",
+      "dependencies": "The frozen file imports Mathlib for finite sums, integer casts and ZMod. Paper §4.2, p. 15 defines the corresponding modular equations.",
+      "hypotheses": "Each application to a residue ring uses the modulus assumptions in the main statement or its standalone definition m > 1.",
+      "nonvacuity": "The row formula evaluates arbitrary vectors, including vectors whose row values equal the corresponding offset.",
+      "quantifiers": "The same row evaluation is used for each i and each ambient vector over the rational field or the indicated residue ring.",
+      "scope_and_credit": "Definition 2.4 supplies the affine and homogeneous equations. The archived notation expresses them over ℚ and ℤ/mℤ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset gives the entire space. Different subsets giving the same subspace represent the same flat, including repeated or redundant equations.",
+      "clause": "rational-flats",
+      "conclusion": "Extension of scalars identifies these rational subspace indices with the real centralization flats of an integral arrangement and preserves containment in each row kernel.",
+      "definitions": "The common-kernel carrier is given by all row vanishing conditions from S. The subtype records the actual subspace.",
+      "dependencies": "Target.lean lines 26–39 define the common kernel and flat subtype. Paper Definition 2.4 and Corollary 1.2 give the geometric indexing.",
+      "hypotheses": "The chosen rows have integral coefficients. Their ranks, including after adjoining any further row, agree over ℚ and ℝ by the minor criterion.",
+      "nonvacuity": "The ambient rational space always occurs as a summand index because the empty family defines it.",
+      "quantifiers": "The dependent sum ranges over every rational subspace that is the common kernel of some finite subset of the row indices.",
+      "scope_and_credit": "The authors index Corollary 1.2 over centralization flats. The archived formulation implements that indexing through rational common kernels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every row belongs to J of the zero subspace. A zero row belongs to J of every flat.",
+      "clause": "containing-rows",
+      "conclusion": "The condition selects exactly the rows whose central hyperplanes contain V and supplies the truth value used on both modular factors.",
+      "definitions": "J(V) consists of the row indices for which the rational row vanishes on V. The Lean predicates use this membership test directly.",
+      "dependencies": "The rational row is defined at Target.lean lines 10–23. Theorem 4.3 and Definition 2.4 identify which rows define each factor.",
+      "hypotheses": "The membership condition uses the rational common-kernel subspace of the homogeneous arrangement.",
+      "nonvacuity": "J(V) can differ among flats. With one nonzero row in dimension one it is empty on the ambient flat and contains the row on its kernel.",
+      "quantifiers": "For each flat V and row i, the condition universally checks the homogeneous row on all vectors v in V.",
+      "scope_and_credit": "The predicate expresses the row containment underlying the authors’ localization and restriction and belongs to the archived formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty index set leaves the whole ambient module. A zero row with zero modular offset makes the complement empty.",
+      "clause": "modular-affine-complement",
+      "conclusion": "The equivalence starts from the subtype of points avoiding the union of all original affine equations at modulus p * q.",
+      "definitions": "The complement consists of points for which the modular row value differs from the cast offset for every equation.",
+      "dependencies": "Paper §4.2, p. 15 defines the complement of the reduced group arrangement. The Lean predicate uses the ZMod casts from Mathlib.",
+      "hypotheses": "The standalone definition in the manuscript uses m > 1. The target applies it to p * q, which is greater than one under the stated bounds.",
+      "nonvacuity": "The complement is a concrete set of residues. It may contain points, for instance when the index set is empty.",
+      "quantifiers": "Membership quantifies over every index i for a point z in the ambient module over the chosen residue ring.",
+      "scope_and_credit": "The paper uses this original affine complement as the source set of the requested residue-ring interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If J(V) is empty all ambient vectors qualify. If J(V) contains every row the factor equals the full affine complement modulo p.",
+      "clause": "affine-localization-factor",
+      "conclusion": "The implication in the X_p(V) subtype expresses exactly avoidance of every localized affine equation.",
+      "definitions": "The factor X_p(V) is defined in the full ambient module modulo p and uses the original affine offsets of rows in J(V).",
+      "dependencies": "In Definition 2.4, a hyperplane contains or is disjoint from a linear V exactly when its normal restricts to zero on V, over the paper’s real field.",
+      "hypotheses": "The condition selecting rows is taken over ℚ, and their avoidance is tested modulo p for an allowed modulus.",
+      "nonvacuity": "The factor can constrain x. A single row x₁ = 0 on the zero flat, for example, excludes residue zero from this factor.",
+      "quantifiers": "For every row index, membership in X_p(V) requires the affine inequality when the rational row vanishes on all of V.",
+      "scope_and_credit": "The affine localization is the factor evaluated in the ambient space. The archive places it at the first modulus p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If every row belongs to J(V), only the common zero conditions remain. For an empty row set there are no avoidance conditions.",
+      "clause": "homogeneous-restriction-factor",
+      "conclusion": "The two Lean conjuncts impose zero on membership in J(V) and nonzero on its complement, yielding the zero-row equivalence in the manuscript.",
+      "definitions": "Rows in J(V) cut out the reduced flat. The other rows give the homogeneous restrictions whose zero sets are removed from it.",
+      "dependencies": "Paper Definition 2.4 supplies proper restriction, and Proposition 4.4 and Lemma 4.5 relate arrangements to their reductions in the paper’s counting range.",
+      "hypotheses": "Good reduction preserves homogeneous row implications, so the reduced flat may be computed from any defining row set S for V.",
+      "nonvacuity": "Points in the reduced flat can be screened by the remaining row conditions even over composite moduli, where the formula stays a direct membership test.",
+      "quantifiers": "For each i, the row vanishes on y exactly when the rational row vanishes on every vector in V.",
+      "scope_and_credit": "Corollary 1.2 and Theorem 4.3 give the central restriction factor over fields. The archived statement uses homogeneous row tests modulo q.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Composite moduli are included whenever they satisfy the bounds and coprimality. The stated bounds exclude the modulus one.",
+      "clause": "uniform-good-moduli",
+      "conclusion": "Every pair satisfying all three coprimality requirements receives the equivalence and prescribed first projection.",
+      "definitions": "D, p and q are naturals. Positivity and the three Nat.Coprime conditions are the Lean forms of the displayed integer conditions.",
+      "dependencies": "The ordering and hypotheses are fixed in TrureTuring issue #34739 and appear verbatim in the upstream result at lines 605–608.",
+      "hypotheses": "The full antecedent requires D > 0, p > 1, q > 1 and pairwise coprimality of p and q with each other and with D.",
+      "nonvacuity": "For any positive D, distinct primes outside its finite set of prime divisors provide admitted pairs above one.",
+      "quantifiers": "For each fixed system a single D is chosen before the universal choice of p and q. The equivalence may depend on the chosen pair.",
+      "scope_and_credit": "The numerical hypotheses specify the archived complement-bijection problem. The paper’s separate polynomial evaluations use size and period conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Some factors may be empty, and the original complement may be empty. The same tagged type and equivalence statement cover these cases.",
+      "clause": "centralization-bijection",
+      "conclusion": "The frozen proposition asks for an Equiv from the original complement to the tagged products, which supplies a map and its inverse.",
+      "definitions": "The sigma type tags each pair of factors by V, giving the disjoint union of X_p(V) × Y_q(V).",
+      "dependencies": "Corollary 1.2 specifies the centralization indexing. Theorem 4.3 interprets its factors over fields, and §4.2 p. 17 asks for a residue-ring bijection.",
+      "hypotheses": "The source uses the original affine equations at p * q and the factors use their respective p and q membership conditions.",
+      "nonvacuity": "The claim asks for an equivalence of explicit finite sets, including the case of a nonempty original complement for the empty row system.",
+      "quantifiers": "The equivalence is chosen for each allowed pair. Its codomain is a dependent sum over every rational centralization flat.",
+      "scope_and_credit": "The authors posed the residue-ring question at p. 17. Their Theorem 4.6 supplies a different formula indexed by the original affine flats.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation constrains each available coordinate and has empty coordinate range when n is zero.",
+      "clause": "first-crt-residue",
+      "conclusion": "The quantifier over z and j pins the first factor to the coordinatewise reduction of the input point modulo p.",
+      "definitions": "The expression (e z).2.1.val j is the j-th coordinate of the first factor of the tagged product. ZMod.cast gives its stipulated value.",
+      "dependencies": "The CRT map in Theorem 4.6, p. 16 gives the corresponding residue projection. The upstream endpoint states the same Lean expression at line 616.",
+      "hypotheses": "The projection is from modulus p * q to p under the divisibility inherent in this product, with the surrounding coprimality assumptions.",
+      "nonvacuity": "For nonempty complements in positive dimension, the equality prescribes actual values of the first factor in the equivalence.",
+      "quantifiers": "The projection law is required for every input z in the modular affine complement and every coordinate j of its ambient vector.",
+      "scope_and_credit": "The first-residue law is the archive’s concrete refinement of the authors’ natural-bijection request and is proved by the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d403f4b845106eaa1b80e871b8c10a180206e5cedf6fbce7450357087b5bee99",
+  "repository": "lean4human/L4H-20261210-062753-F5FB-ChenFuLiWangCentralizationCRTBijection",
+  "reviewer_operation": "site-review-Vzu_E6g3brWshKTcRmhrPQCpANZq9EEeGO4qyKgqnYM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The ten source clauses cover every mathematical obligation in the frozen README and Target.lean, including the finite integral data, row evaluation and residues, rational flats with the empty intersection, containing rows, the source complement, both fibres, uniform good moduli, the tagged equivalence and its first-residue equation. The paper and the preregistration identify the authors’ open question and the scope of this formalization. The original paper gives separate finite-field and affine-flat interpretations and poses a separate abstract semilattice question.",
+  "source_digest": "08f369290b4a1e3fe196e5fea03f1e702c1debd586d5df8fdea4c69516586dea",
+  "target_id": "proposition"
+}

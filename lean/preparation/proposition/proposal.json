@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $I$ be a finite index set, $n$ a nonnegative integer, and $a_i\\in\\mathbb{Z}^n$, $b_i\\in\\mathbb{Z}$ for each $i\\in I$.",
+      "id": "integral-row-system",
+      "lean_fragment": "  ∀ (ι : Type u) (n : ℕ) [Finite ι] (a : ι → Fin n → ℤ) (b : ι → ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $R=\\mathbb{Q}$ or $R=\\mathbb{Z}/m\\mathbb{Z}$, write $\\ell_i^R(u)=\\sum_{j=1}^n a_{ij}u_j$ for the row evaluated with its coefficients in $R$. Write $[b_i]_m$ for the residue of $b_i$ modulo $m$.",
+      "id": "row-evaluation-and-residues",
+      "lean_fragment": "private def wishpoolCRTRow (R : Type*) [Ring R] (a : ι → Fin n → ℤ) (i : ι) (x : Fin n → R) : R :=\n  ∑ j, (a i j : R) * x j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the given integral affine row system, let $\\mathcal{L}$ be the set of rational flats of its centralization, namely the subspaces $V=\\bigcap_{i\\in S}\\ker\\ell_i^{\\mathbb{Q}}$ for $S\\subseteq I$. The empty intersection is $\\mathbb{Q}^n$.",
+      "id": "rational-flats",
+      "lean_fragment": "private def wishpoolCRTRationalFlat (a : ι → Fin n → ℤ) :=\n  {K : Submodule ℚ (Fin n → ℚ) // ∃ S : Finset ι, wishpoolCRTCommonKernel a S = K}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $V\\in\\mathcal{L}$, put $J(V)=\\{i\\in I\\mid \\ell_i^{\\mathbb{Q}}(v)=0\\text{ for every }v\\in V\\}$.",
+      "id": "containing-rows",
+      "lean_fragment": "(∀ v ∈ V.val, wishpoolCRTRow ℚ a i v = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m>1$, put $R_m=\\mathbb{Z}/m\\mathbb{Z}$ and let $C_m$ be the complement of the affine equations modulo $m$,\n$$\nC_m=\\{z\\in R_m^n\\mid \\ell_i^{R_m}(z)\\ne[b_i]_m\\text{ for every }i\\in I\\}.\n$$",
+      "id": "modular-affine-complement",
+      "lean_fragment": "private def wishpoolCRTComplement (a : ι → Fin n → ℤ) (b : ι → ℤ) (m : ℕ) :=\n  {z : Fin n → ZMod m // ∀ i, wishpoolCRTRow (ZMod m) a i z ≠ (b i : ZMod m)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X_p(V)&=\\{x\\in R_p^n\\mid \\ell_i^{R_p}(x)\\ne[b_i]_p\\text{ for every }i\\in J(V)\\},\\\\",
+      "id": "affine-localization-factor",
+      "lean_fragment": "            {x : Fin n → ZMod p // ∀ i : ι,\n              (∀ v ∈ V.val, wishpoolCRTRow ℚ a i v = 0) → wishpoolCRTRow (ZMod p) a i x ≠ (b i : ZMod p)} ×",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Y_q(V)&=\\{y\\in R_q^n\\mid \\text{for every }i\\in I,\\ \\bigl(\\ell_i^{R_q}(y)=0\\iff i\\in J(V)\\bigr)\\}.",
+      "id": "homogeneous-restriction-factor",
+      "lean_fragment": "            {y : Fin n → ZMod q //\n              (∀ i : ι, (∀ v ∈ V.val, wishpoolCRTRow ℚ a i v = 0) → wishpoolCRTRow (ZMod q) a i y = 0) ∧\n              (∀ i : ι, ¬ (∀ v ∈ V.val, wishpoolCRTRow ℚ a i v = 0) → wishpoolCRTRow (ZMod q) a i y ≠ 0)}),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive integer $D$ depending only on the row system such that, for all integers $p,q>1$ with $\\gcd(p,q)=\\gcd(p,D)=\\gcd(q,D)=1$, there is a bijection",
+      "id": "uniform-good-moduli",
+      "lean_fragment": "    ∃ D : ℕ, 0 < D ∧\n      ∀ p q : ℕ, 1 < p → 1 < q → p.Coprime q → p.Coprime D → q.Coprime D →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive integer $D$ depending only on the row system such that, for all integers $p,q>1$ with $\\gcd(p,q)=\\gcd(p,D)=\\gcd(q,D)=1$, there is a bijection\n$$\nC_{pq}\\longrightarrow\\bigsqcup_{V\\in\\mathcal{L}}\\bigl(X_p(V)\\times Y_q(V)\\bigr)\n$$",
+      "id": "centralization-bijection",
+      "lean_fragment": "        ∃ e : wishpoolCRTComplement a b (p * q) ≃\n          (Σ V : wishpoolCRTRationalFlat a,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose image $(V,x,y)$ at each $z\\in C_{pq}$ has $x$ equal to the coordinatewise reduction of $z$ modulo $p$?",
+      "id": "first-crt-residue",
+      "lean_fragment": "          ∀ z j, (e z).2.1.val j = (ZMod.cast (z.val j) : ZMod p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7a1c446255bf247a399dfa1f4e602989e51133f8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target makes the complement bijection precise for finite integral row systems. It quantifies a uniform positive good-reduction integer and requires preservation of the first CRT residue.",
+      "credit": "Yanru Chen, Houshan Fu, Ang Li and Suijie Wang posed the residue-ring bijection question in the final paragraph of §4.2 of arXiv:2606.00599v1. TrureTuring preregistered the quantified formulation in issue #34739 and proved it in CentralizationBijection.result.",
+      "motivation": "Corollary 1.2 expresses the characteristic polynomial by a sum over centralization flats. A residue-ring bijection would explain the factors as actual affine localization and homogeneous restriction complements.",
+      "statement": "For the given integral affine row system, let $\\mathcal{L}$ be the set of rational flats of its centralization, namely the subspaces $V=\\bigcap_{i\\in S}\\ker\\ell_i^{\\mathbb{Q}}$ for $S\\subseteq I$. The empty intersection is $\\mathbb{Q}^n$. For each $V\\in\\mathcal{L}$, put $J(V)=\\{i\\in I\\mid \\ell_i^{\\mathbb{Q}}(v)=0\\text{ for every }v\\in V\\}$.\n\nFor $m>1$, put $R_m=\\mathbb{Z}/m\\mathbb{Z}$ and let $C_m$ be the complement of the affine equations modulo $m$,\n$$\nC_m=\\{z\\in R_m^n\\mid \\ell_i^{R_m}(z)\\ne[b_i]_m\\text{ for every }i\\in I\\}.\n$$\nFor each flat $V$, define\n$$\n\\begin{aligned}\nX_p(V)&=\\{x\\in R_p^n\\mid \\ell_i^{R_p}(x)\\ne[b_i]_p\\text{ for every }i\\in J(V)\\},\\\\\nY_q(V)&=\\{y\\in R_q^n\\mid \\text{for every }i\\in I,\\ \\bigl(\\ell_i^{R_q}(y)=0\\iff i\\in J(V)\\bigr)\\}.\n\\end{aligned}\n$$\nHere $X_p(V)$ is the complement of the affine localization in the ambient space modulo $p$. At moduli of good reduction, $Y_q(V)$ is the complement in the reduced flat of the proper homogeneous restrictions modulo $q$.\n\nDoes there exist a positive integer $D$ depending only on the row system such that, for all integers $p,q>1$ with $\\gcd(p,q)=\\gcd(p,D)=\\gcd(q,D)=1$, there is a bijection\n$$\nC_{pq}\\longrightarrow\\bigsqcup_{V\\in\\mathcal{L}}\\bigl(X_p(V)\\times Y_q(V)\\bigr)\n$$\nwhose image $(V,x,y)$ at each $z\\in C_{pq}$ has $x$ equal to the coordinatewise reduction of $z$ modulo $p$?",
+      "title": "Chen–Fu–Li–Wang Chinese remainder bijection for centralization of hyperplane arrangements"
+    },
+    "zh": {
+      "contribution": "冻结目标把补集双射落实到有限整系数仿射方程组。它要求先选取一个统一的正良约化整数，并逐坐标保持第一中国剩余分量。",
+      "credit": "Yanru Chen、Houshan Fu、Ang Li 和 Suijie Wang 在 arXiv:2606.00599v1 第 4.2 节末段提出剩余类环上的双射问题。TrureTuring 在第 34739 号问题预登记量化版本，并在 CentralizationBijection.result 中给出证明。",
+      "motivation": "推论 1.2 把特征多项式写成按中心化平坦求和的卷积。剩余类环上的双射能把各因子解释为仿射局部化与齐次限制的实际补集。",
+      "statement": "给定上述整系数仿射方程组，设 $\\mathcal{L}$ 为其中心化的有理平坦集合，即由 $S\\subseteq I$ 得到的子空间 $V=\\bigcap_{i\\in S}\\ker\\ell_i^{\\mathbb{Q}}$ 所组成的集合。空交集为 $\\mathbb{Q}^n$。对每个 $V\\in\\mathcal{L}$，令 $J(V)=\\{i\\in I\\mid \\text{对每个 }v\\in V,\\ \\ell_i^{\\mathbb{Q}}(v)=0\\}$。\n\n对 $m>1$，令 $R_m=\\mathbb{Z}/m\\mathbb{Z}$，并将避开所有模 $m$ 仿射方程的点集记为\n$$\nC_m=\\{z\\in R_m^n\\mid \\text{对每个 }i\\in I,\\ \\ell_i^{R_m}(z)\\ne[b_i]_m\\}.\n$$\n对每个平坦 $V$，定义\n$$\n\\begin{aligned}\nX_p(V)&=\\{x\\in R_p^n\\mid \\text{对每个 }i\\in J(V),\\ \\ell_i^{R_p}(x)\\ne[b_i]_p\\},\\\\\nY_q(V)&=\\{y\\in R_q^n\\mid \\text{对每个 }i\\in I,\\ \\bigl(\\ell_i^{R_q}(y)=0\\iff i\\in J(V)\\bigr)\\}.\n\\end{aligned}\n$$\n其中 $X_p(V)$ 是模 $p$ 的整个环境空间中仿射局部化的补集。模 $q$ 良约化时，$Y_q(V)$ 是约化平坦内避开所有真齐次限制的点集。\n\n是否存在一个仅依赖于方程组的正整数 $D$，使得对所有满足 $\\gcd(p,q)=\\gcd(p,D)=\\gcd(q,D)=1$ 的整数 $p,q>1$，都存在双射\n$$\nC_{pq}\\longrightarrow\\bigsqcup_{V\\in\\mathcal{L}}\\bigl(X_p(V)\\times Y_q(V)\\bigr),\n$$\n并且对每个 $z\\in C_{pq}$，其像 $(V,x,y)$ 中的 $x$ 等于 $z$ 逐坐标模 $p$ 的约化？",
+      "title": "Chen–Fu–Li–Wang 超平面排列中心化的中国剩余双射"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062753-F5FB-ChenFuLiWangCentralizationCRTBijection",
+  "review_scope": {
+    "boundary_cases": "The empty row family and n = 0 are allowed. Zero rows, repeated rows and empty complement fibres have literal membership predicates. The ambient flat comes from the empty intersection.",
+    "correspondence": {
+      "conclusion": "For every allowed pair the original affine complement modulo p * q is equivalent to the disjoint union of affine localization and homogeneous restriction fibre products, preserving the input residue modulo p.",
+      "correspondence": "The Lean common kernel and affine complement use the same row evaluation as the manuscript. The X predicate is an implication and the Y predicate expresses exact row vanishing through two conjuncts. The sigma-type equivalence includes the separate coordinate equation.",
+      "definitions": "Definition 2.4 gives centralization, localization and restriction. The rational flats are common kernels, and integral ranks identify their containing rows with those of the corresponding real flats.",
+      "hypotheses": "The outer domain is a finite integral system in nonnegative dimension. Its positive D precedes the choice of moduli p and q, which exceed one and satisfy all three coprimality conditions.",
+      "reviewer": "site-review-Vzu_E6g3brWshKTcRmhrPQCpANZq9EEeGO4qyKgqnYM",
+      "scope": "The proposition formalizes the archived complement-bijection refinement of the paper’s open question. The polynomial evaluations at sufficiently large moduli are supplied by Proposition 4.4 and Lemma 4.5 under their respective hypotheses. The earlier abstract semilattice question has its own scope.",
+      "source_statement": "In the final paragraph of §4.2 on p. 17, the authors ask for a natural bijection interpreting Corollary 1.2 over the three residue rings. The frozen manuscript states the preregistered integral row-system refinement."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib. Its mathematical correspondence uses the paper’s Definition 2.4, Corollary 1.2 and §4.2 together with issue #34739. The complete solution citation uses the separate fixed TrureTuring declaration.",
+    "domains": "Finite indexed integer equations, rational subspaces of ℚ^n and residue modules over ZMod p, ZMod q and ZMod (p * q). Composite coprime moduli are admitted.",
+    "nonvacuity": "Every positive integer D has only finitely many prime divisors, so there are distinct admissible primes p and q. The row-system domain includes cases with nonempty modular complements and actual coordinate constraints.",
+    "preparer": "site-publication-7a1c446255bf247a399dfa1f4e602989e51133f8",
+    "reviewer": "site-review-Vzu_E6g3brWshKTcRmhrPQCpANZq9EEeGO4qyKgqnYM",
+    "source_sha256": "08f369290b4a1e3fe196e5fea03f1e702c1debd586d5df8fdea4c69516586dea",
+    "target_digest": "1ecf69b270e2a17aa7f8d5ea4f514c2f5fad86126284b50a8a279fbfe57601f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yanru Chen",
+      "Houshan Fu",
+      "Ang Li",
+      "Suijie Wang"
+    ],
+    "locator": "§4.2, final paragraph after the proof of Theorem 4.6, printed and PDF p. 17, referring to Corollary 1.2 on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Chen, Fu, Li, and Wang posed the residue-ring question in §4.2. Their Corollary 1.2 gives the characteristic-polynomial identity, and Theorem 4.3 gives its finite-field interpretation. The row-system formulation uses a uniform good-reduction integer and specifies preservation of the first CRT residue. The cited TrureTuring declaration proves this full formulation.",
+    "revision": "7a1c446255bf247a399dfa1f4e602989e51133f8",
+    "sha256": "08f369290b4a1e3fe196e5fea03f1e702c1debd586d5df8fdea4c69516586dea"
+  },
+  "source_digest": "08f369290b4a1e3fe196e5fea03f1e702c1debd586d5df8fdea4c69516586dea",
+  "sources": {
+    "README.md": {
+      "sha256": "08f369290b4a1e3fe196e5fea03f1e702c1debd586d5df8fdea4c69516586dea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nuniverse u\n\nvariable {ι : Type u} {n : ℕ}\n\n/-- Evaluate an integer row over the chosen ring. -/\nprivate def wishpoolCRTRow (R : Type*) [Ring R] (a : ι → Fin n → ℤ) (i : ι) (x : Fin n → R) : R :=\n  ∑ j, (a i j : R) * x j\n\nprivate theorem wishpoolCRTRowAdd {R : Type*} [Ring R] (a : ι → Fin n → ℤ) (i : ι)\n    (x y : Fin n → R) : wishpoolCRTRow R a i (x + y) = wishpoolCRTRow R a i x + wishpoolCRTRow R a i y := by\n  simp only [wishpoolCRTRow, Pi.add_apply, mul_add, Finset.sum_add_distrib]\n\nprivate def wishpoolCRTRationalRow (a : ι → Fin n → ℤ) (i : ι) : Module.Dual ℚ (Fin n → ℚ) where\n  toFun := wishpoolCRTRow ℚ a i\n  map_add' := wishpoolCRTRowAdd a i\n  map_smul' := by\n    intro r x\n    simp only [RingHom.id_apply, wishpoolCRTRow, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]\n    exact Finset.sum_congr rfl fun j _ => mul_left_comm _ r _\n\n/-- The rational common kernel of the rows indexed by `S`. -/\nprivate def wishpoolCRTCommonKernel (a : ι → Fin n → ℤ) (S : Finset ι) : Submodule ℚ (Fin n → ℚ) where\n  carrier := {x | ∀ i ∈ S, wishpoolCRTRow ℚ a i x = 0}\n  zero_mem' := by simp [wishpoolCRTRow]\n  add_mem' := by\n    intro x y hx hy i hi\n    rw [wishpoolCRTRowAdd, hx i hi, hy i hi, add_zero]\n  smul_mem' := by\n    intro r x hx i hi\n    change wishpoolCRTRationalRow a i (r • x) = 0\n    rw [map_smul, show wishpoolCRTRationalRow a i x = 0 from hx i hi, smul_zero]\n\n/-- The flats of the centralization, as rational subspaces. -/\nprivate def wishpoolCRTRationalFlat (a : ι → Fin n → ℤ) :=\n  {K : Submodule ℚ (Fin n → ℚ) // ∃ S : Finset ι, wishpoolCRTCommonKernel a S = K}\n\nprivate def wishpoolCRTComplement (a : ι → Fin n → ℤ) (b : ι → ℤ) (m : ℕ) :=\n  {z : Fin n → ZMod m // ∀ i, wishpoolCRTRow (ZMod m) a i z ≠ (b i : ZMod m)}\n\n/-- The centralization bijection with the first CRT residue prescribed. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ι : Type u) (n : ℕ) [Finite ι] (a : ι → Fin n → ℤ) (b : ι → ℤ),\n    ∃ D : ℕ, 0 < D ∧\n      ∀ p q : ℕ, 1 < p → 1 < q → p.Coprime q → p.Coprime D → q.Coprime D →\n        ∃ e : wishpoolCRTComplement a b (p * q) ≃\n          (Σ V : wishpoolCRTRationalFlat a,\n            {x : Fin n → ZMod p // ∀ i : ι,\n              (∀ v ∈ V.val, wishpoolCRTRow ℚ a i v = 0) → wishpoolCRTRow (ZMod p) a i x ≠ (b i : ZMod p)} ×\n            {y : Fin n → ZMod q //\n              (∀ i : ι, (∀ v ∈ V.val, wishpoolCRTRow ℚ a i v = 0) → wishpoolCRTRow (ZMod q) a i y = 0) ∧\n              (∀ i : ι, ¬ (∀ v ∈ V.val, wishpoolCRTRow ℚ a i v = 0) → wishpoolCRTRow (ZMod q) a i y ≠ 0)}),\n          ∀ z j, (e z).2.1.val j = (ZMod.cast (z.val j) : ZMod p)\n",
+    "state": "preparing",
+    "target_digest": "1ecf69b270e2a17aa7f8d5ea4f514c2f5fad86126284b50a8a279fbfe57601f1"
+  },
+  "target_id": "proposition"
+}
